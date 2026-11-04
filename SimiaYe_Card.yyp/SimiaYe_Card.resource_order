@@ -65,6 +65,7 @@
     {"name":"ui_slider_thumb","order":1,"path":"objects/ui_slider_thumb/ui_slider_thumb.yy",},
     {"name":"ui_window_settings_updater","order":1,"path":"objects/ui_window_settings_updater/ui_window_settings_updater.yy",},
     {"name":"rm_chara_select","order":1,"path":"rooms/rm_chara_select/rm_chara_select.yy",},
+    {"name":"rm_npc_dialogue","order":2,"path":"rooms/rm_npc_dialogue/rm_npc_dialogue.yy",},
     {"name":"buff_handler","order":1,"path":"scripts/buff_handler/buff_handler.yy",},
     {"name":"data_chara","order":2,"path":"scripts/data_chara/data_chara.yy",},
     {"name":"data_easyenemy","order":1,"path":"scripts/data_easyenemy/data_easyenemy.yy",},

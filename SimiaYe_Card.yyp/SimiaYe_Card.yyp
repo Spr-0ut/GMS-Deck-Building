@@ -301,6 +301,7 @@
     {"id":{"name":"rm_left_city","path":"rooms/rm_left_city/rm_left_city.yy",},},
     {"id":{"name":"rm_level_select","path":"rooms/rm_level_select/rm_level_select.yy",},},
     {"id":{"name":"rm_main_menu","path":"rooms/rm_main_menu/rm_main_menu.yy",},},
+    {"id":{"name":"rm_npc_dialogue","path":"rooms/rm_npc_dialogue/rm_npc_dialogue.yy",},},
     {"id":{"name":"rm_right_city","path":"rooms/rm_right_city/rm_right_city.yy",},},
     {"id":{"name":"rm_settings","path":"rooms/rm_settings/rm_settings.yy",},},
     {"id":{"name":"Room1","path":"rooms/Room1/Room1.yy",},},
@@ -753,6 +754,7 @@
     {"roomId":{"name":"rm_building_test","path":"rooms/rm_building_test/rm_building_test.yy",},},
     {"roomId":{"name":"rm_book_test","path":"rooms/rm_book_test/rm_book_test.yy",},},
     {"roomId":{"name":"rm_chara_select","path":"rooms/rm_chara_select/rm_chara_select.yy",},},
+    {"roomId":{"name":"rm_npc_dialogue","path":"rooms/rm_npc_dialogue/rm_npc_dialogue.yy",},},
   ],
   "templateType":null,
   "TextureGroups":[
