@@ -1,0 +1,42 @@
+#macro NPC_INTERACT_ICON_RADIUS		100
+
+check_for_dist_to_player = false
+show_interact_icon = false
+
+/// @desc							Starts this NPC checking the player's position if they interact
+function activate_player_tracking() {
+	check_for_dist_to_player = true
+}
+
+/// @desc							Handels what happens when the player interacts with this NPC
+function trigger_npc_interaction() {
+	// NOTE: This should be implemented in the child objects
+	show_debug_message("This NPC was interacted with, but no action was implemented")	
+}
+
+/// @desc							Draws the icon for the player's interact button as well as a
+///										triangle and circle for it's background
+function draw_npc_interact_icon() {
+	draw_set_colour(c_white)
+	draw_set_font(fnt_interactable)
+	
+	var icon_scale = image_xscale
+	var interact_icon = InputIconGet(INPUT_VERB.INTERACT)
+	var circle_center_x = x + sprite_width + (string_width(interact_icon) / 2)
+	var circle_center_y = y - (2 * TRIGGER_INTERACT_ICON_RADIUS * icon_scale) +
+							(string_height(interact_icon) / 2)
+	draw_circle(circle_center_x, circle_center_y, TRIGGER_INTERACT_ICON_RADIUS * icon_scale, false)
+	draw_triangle(	circle_center_x - TRIGGER_INTERACT_ICON_RADIUS * icon_scale,
+					circle_center_y, 
+					circle_center_x,
+					circle_center_y + TRIGGER_INTERACT_ICON_RADIUS * icon_scale,
+					circle_center_x - TRIGGER_INTERACT_ICON_RADIUS * icon_scale,
+					circle_center_y + TRIGGER_INTERACT_ICON_RADIUS * icon_scale,
+					false)
+					
+	draw_set_colour(c_black)
+	draw_set_halign(fa_center)
+	draw_set_valign(fa_middle)
+	draw_text_transformed(circle_center_x,  circle_center_y, interact_icon, icon_scale, icon_scale, 0)
+	draw_set_colour(c_white)
+}

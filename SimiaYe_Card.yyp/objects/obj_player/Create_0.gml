@@ -1,11 +1,12 @@
-#macro WALK_SPEED 7.8
-#macro STARTING_ACCELERATION_VALUE 0.3
-#macro ACCELERATION_SPEED 0.1
-#macro MAX_SPRITE_SCALE_FRAME_INDEX 14
-#macro MIN_DIST_FOR_ALLIES_TO_MOVE 3
-#macro MAX_DIST_TO_ENTER_BUILDING 50
-#macro TIME_BETWEEN_EFFECT_TEXT 12
-#macro MAX_CHARA_SHIELD 5
+#macro WALK_SPEED						7.8
+#macro STARTING_ACCELERATION_VALUE		0.3
+#macro ACCELERATION_SPEED				0.1
+#macro MAX_SPRITE_SCALE_FRAME_INDEX		14
+#macro MIN_DIST_FOR_ALLIES_TO_MOVE		3
+#macro MAX_DIST_TO_ENTER_BUILDING		50
+#macro NPC_WAKE_UP_DIST					300
+#macro TIME_BETWEEN_EFFECT_TEXT			12
+#macro MAX_CHARA_SHIELD					5
 
 move_north_west_sprite =	noone
 move_north_sprite =			noone
@@ -758,4 +759,19 @@ function check_for_near_enemy() {
 	for(var enemy_index = 0; enemy_index < num_enemies_to_wake; enemy_index++) {
 		enemies_to_wake[| enemy_index].activate_player_tracking()
 	}
+	ds_list_destroy(enemies_to_wake)
+}
+
+/// @desc							Activates all NPCs within NPC_WAKE_UP_DIST of the player
+function check_for_near_npc() {
+	var npcs_to_wake = ds_list_create()
+	var num_npcs_to_wake = collision_rectangle_list(x - NPC_WAKE_UP_DIST * image_xscale, 
+													y - NPC_WAKE_UP_DIST * image_yscale,
+													x + NPC_WAKE_UP_DIST * image_xscale, 
+													y + NPC_WAKE_UP_DIST * image_yscale,
+													obj_npc, false, true, npcs_to_wake, false)
+	for(var npc_index = 0; npc_index < num_npcs_to_wake; npc_index++) {
+		npcs_to_wake[| npc_index].activate_player_tracking()
+	}
+	ds_list_destroy(npcs_to_wake)
 }
