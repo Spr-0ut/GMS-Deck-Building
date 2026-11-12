@@ -1,5 +1,10 @@
 #macro NPC_INTERACT_ICON_RADIUS		100
 
+if(!variable_global_exists("object_being_clicked")) {
+	global.object_being_clicked = false
+}
+
+npc_pressed = false
 check_for_dist_to_player = false
 show_interact_icon = false
 
@@ -12,6 +17,12 @@ function activate_player_tracking() {
 function trigger_npc_interaction() {
 	// NOTE: This should be implemented in the child objects
 	show_debug_message("This NPC was interacted with, but no action was implemented")	
+}
+
+/// @desc							Call back function to be used in trigger_npc_interaction, alerting
+///										this npc that the player interation is finished
+function npc_interaction_finished() {
+	npc_pressed = false	
 }
 
 /// @desc							Draws the icon for the player's interact button as well as a
