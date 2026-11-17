@@ -1,12 +1,14 @@
-#macro DIALOGUE_BOX_BORDER			12
-#macro DIALOGUE_TEXT_PADDING		20
-#macro DIALOGUE_TEXT_FONT			fnt_dialogue
-#macro DIALOGUE_TEXT_LINE_SPERATION	35
+#macro DIALOGUE_BOX_BORDER					12
+#macro DIALOGUE_TEXT_PADDING				20
+#macro DIALOGUE_TEXT_FONT					fnt_dialogue
+#macro DIALOGUE_TEXT_LINE_SPERATION			35
+#macro DIALOGUE_CONTINUE_SYMBOL_BOB_SPEED	0.1
 
 current_content_to_display = []
 content_x_pos = 0
 content_y_pos = 0
 option_being_hovered = -1
+dialogue_continue_symbol_bob = 0
 refresh_current_content_to_display()
 
 /// @desc								Updates current_content_to_display with the latest content
@@ -100,6 +102,23 @@ function draw_dialogue_text() {
 	for(var text_index = 0; text_index < array_length(current_content_to_display); text_index++) {
 		var cur_content = current_content_to_display[text_index]
 		draw_text_ext(cur_content.x_pos, cur_content.y_pos, cur_content.text_to_display, line_seperation, max_dialogue_width)
+	}
+}
+
+/// @desc								Draws a bobbing symbol to indicate dialogue can continue
+function draw_continue_triangle() {
+	if(ChatterboxIsWaiting(chatterbox)) {
+		var symbol_width = sprite_get_width(spr_dialogue_continue_symbol) * image_xscale
+		var symbol_height = sprite_get_height(spr_dialogue_continue_symbol) * image_yscale
+		var symbol_padding = 2 * (DIALOGUE_BOX_BORDER + DIALOGUE_TEXT_PADDING)
+		
+		var continue_symbol_x = x + sprite_width - symbol_padding * image_xscale - symbol_width
+		var continue_symbol_y = y + sprite_height - symbol_padding * image_yscale - 
+									symbol_height * sin(dialogue_continue_symbol_bob) * 0.25 
+		draw_sprite(spr_dialogue_continue_symbol, 0, continue_symbol_x, continue_symbol_y)
+	}
+	else {
+		dialogue_continue_symbol_bob = 0	
 	}
 }
 

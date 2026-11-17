@@ -818,6 +818,7 @@
     {"id":{"name":"spr_damage_chara_card_filter","path":"sprites/spr_damage_chara_card_filter/spr_damage_chara_card_filter.yy",},},
     {"id":{"name":"spr_default_button","path":"sprites/spr_default_button/spr_default_button.yy",},},
     {"id":{"name":"spr_dialogue_box","path":"sprites/spr_dialogue_box/spr_dialogue_box.yy",},},
+    {"id":{"name":"spr_dialogue_continue_symbol","path":"sprites/spr_dialogue_continue_symbol/spr_dialogue_continue_symbol.yy",},},
     {"id":{"name":"spr_dropdown_option","path":"sprites/spr_dropdown_option/spr_dropdown_option.yy",},},
     {"id":{"name":"spr_dropdown","path":"sprites/spr_dropdown/spr_dropdown.yy",},},
     {"id":{"name":"spr_end_turn_button","path":"sprites/spr_end_turn_button/spr_end_turn_button.yy",},},

@@ -1,3 +1,4 @@
+dialogue_continue_symbol_bob += DIALOGUE_CONTINUE_SYMBOL_BOB_SPEED
 if(mouse_check_button_released(mb_left)) {
 	if(ChatterboxIsWaiting(chatterbox)) {
 		ChatterboxContinue(chatterbox)
