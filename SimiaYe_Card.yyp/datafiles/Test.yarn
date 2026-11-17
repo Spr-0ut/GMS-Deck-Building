@@ -1,0 +1,99 @@
+#__PrivCrochet_version:1
+__PrivCrochet_colorID: 0
+__PrivCrochet_position: -99,-77
+__PrivCrochet_tags: 
+title: Start
+---
+Dialogue test 1. We are starting with multiple lines in a Node
+We are now going to jump to node "Node"
+<<jump Node>>
+===
+__PrivCrochet_colorID: 0
+__PrivCrochet_position: 219,-81
+__PrivCrochet_tags: 
+title: Node
+---
+Here we are going to test multiple options:
+-> This is the first option
+-> And this is the second one
+-> finally this is a third option
+We will now try options with functionality
+-> jump to Long Text Test
+    <<jump Long Text Test>>
+-> jump to Many Options Test
+    <<jump Many Options Test>>
+-> jump to Character Dialogue Test
+    <<jump Chara Dialogue Test>>
+-> jump to Actions Test
+    <<jump Actions Test>>
+===
+__PrivCrochet_colorID: 0
+__PrivCrochet_position: -56,190
+__PrivCrochet_tags: 
+title: Long Text Test
+---
+This is a test of a very long string. Here we are going to test to make sure that even when we are showing a lot of text it will display correctly by wrapping to the next line without a problem. Of course I'm not exactly sure how we are going to do text that goes longer than even the text box allows, we can add a scrollbar but that becomes complicated. Maybe having it so that if it goes off the dialogue box it will automatically cut it, and make you proceed the dialogue to see the rest.
+I also want to test multiple very long options
+-> This is an example of the first very long option. This should be plenty long enough to see what we need to to test that things look nice when we implement the story in the future.
+-> This is another example of a very long option. Hopefully the first option isn't overlapping with this one, that would make it much harder to read so we should try to avoid that and keep track of how tall the option lines are as well.
+===
+__PrivCrochet_colorID: 0
+__PrivCrochet_position: 217,188
+__PrivCrochet_tags: 
+title: Many Options Test
+---
+This is a test of many options. They don't do anything, they are just here to test
+-> Option 1
+-> Option 2
+-> Option 3
+-> Option 4
+-> Option 5
+-> Option 6
+-> Option 7
+-> Option 8
+-> Option 9
+-> Option 10
+-> Option 11
+-> Option 12
+-> Option 13
+-> Option 14
+-> Option 15
+===
+__PrivCrochet_colorID: 0
+__PrivCrochet_position: 709,-81
+__PrivCrochet_tags: 
+title: Chara Dialogue Test
+---
+Gilk: This is a test of character's talking
+Gilk: Here we can see I am talking, and my name is Gilk
+npc: This is now the npc talking instead
+npc: I can also give you options in this text
+-> Yes you can
+-> No you can't
+    npc: Yes I can... you just had to select one, didn't you notice
+===
+__PrivCrochet_colorID: 0
+__PrivCrochet_position: 532,181
+__PrivCrochet_tags: 
+title: Actions Test
+---
+<<constant $MAXNUMBER to 5>>
+I will now try out a bunch of actions. Let's start with declaring a variable
+<<declare $currentNumber to 0>>
+<<set $currentNumber to 0>>
+<<jump Action Loop>>
+===
+__PrivCrochet_colorID: 0
+__PrivCrochet_position: 839,257
+__PrivCrochet_tags: 
+title: Action Loop
+---
+Your current number is {$currentNumber} do you want to add to it
+    -> You added too much to the number, you must continue<<if $currentNumber > $MAXNUMBER>>
+    -> Add 1 to the number<<if $currentNumber <= $MAXNUMBER>>
+        <<set $currentNumber to $currentNumber + 1>>
+        <<jump Action Loop>>
+    -> Finished adding to the number<<if $currentNumber > 0>>
+Congrats you ended with {$currentNumber}
+There are a number of other useful actions and functions, but they all seem pretty internal. So feel free to check out the chatterbox docs, but I don't think it's very useful to try them here
+===

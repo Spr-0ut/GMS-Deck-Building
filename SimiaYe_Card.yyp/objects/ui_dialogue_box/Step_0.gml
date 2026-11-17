@@ -1,0 +1,13 @@
+if(mouse_check_button_released(mb_left)) {
+	if(ChatterboxIsWaiting(chatterbox)) {
+		ChatterboxContinue(chatterbox)
+		refresh_current_content_to_display()
+	}
+	else if(option_being_hovered >= 0 && option_being_hovered < ChatterboxGetOptionCount(chatterbox)) {
+		ChatterboxSelect(chatterbox, option_being_hovered)
+		refresh_current_content_to_display()
+	}
+}
+else if(!mouse_check_button(mb_left)) {
+	check_for_option_hover()
+}

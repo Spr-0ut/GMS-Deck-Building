@@ -198,6 +198,7 @@
     {"name":"data_enemy","order":6,"path":"scripts/data_enemy/data_enemy.yy",},
     {"name":"data_fuzzy_bee","order":1,"path":"scripts/data_fuzzy_bee/data_fuzzy_bee.yy",},
     {"name":"data_main","order":1,"path":"scripts/data_main/data_main.yy",},
+    {"name":"dialogue_text_struct","order":2,"path":"scripts/dialogue_text_struct/dialogue_text_struct.yy",},
     {"name":"enum_enemy_attack_target","order":3,"path":"scripts/enum_enemy_attack_target/enum_enemy_attack_target.yy",},
     {"name":"find_chara_card_sprite","order":2,"path":"scripts/find_chara_card_sprite/find_chara_card_sprite.yy",},
     {"name":"get_chara_id","order":3,"path":"scripts/get_chara_id/get_chara_id.yy",},
