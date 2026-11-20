@@ -12,6 +12,7 @@ portraits_to_display = []
 current_content_to_display = []
 content_x_pos = 0
 content_y_pos = 0
+current_speaker = noone
 option_being_hovered = -1
 dialogue_continue_symbol_bob = 0
 get_portrait_data(default_left_entity, true)
@@ -46,8 +47,14 @@ function get_chatterbox_content() {
 	var line_seperation = DIALOGUE_TEXT_LINE_SPERATION * image_yscale
 	for(var content_index = 0; content_index < num_content; content_index++) {
 		var speaker = ChatterboxGetContentSpeaker(chatterbox, content_index)
-		if(speaker != "" && !struct_exists(character_images, speaker)) {
-			get_portrait_data(speaker, speaker == PLAYER_CHARA_IMAGES_KEY)
+		if(speaker != "") {
+			current_speaker = speaker
+			if(!struct_exists(character_images, speaker)) {
+				get_portrait_data(speaker, speaker == PLAYER_CHARA_IMAGES_KEY)
+			}
+		}
+		else {
+			current_speaker = noone	
 		}
 		var content_height = string_height_ext(chatterbox.content[content_index], line_seperation, dialogue_max_width)
 		current_content_array[content_index] = new dialogue_text_struct(content_x_pos, content_y_pos, chatterbox.content[content_index], content_height)
@@ -97,7 +104,7 @@ function get_portrait_data(speaker, is_left_image) {
 			x_pos = x + sprite_width - DIALOGUE_PORTRAIT_PADDING * image_xscale +
 						(sprite_get_xoffset(portrait) - sprite_get_width(portrait)) * portrait_scale
 		}
-		array_push(portraits_to_display, { portrait, x_pos, y_pos, x_scale : portrait_scale, y_scale : portrait_scale })
+		array_push(portraits_to_display, { entity_name : speaker, portrait, x_pos, y_pos, x_scale : portrait_scale, y_scale : portrait_scale })
 	}
 }
 
@@ -144,6 +151,12 @@ function draw_character_portraits() {
 		var portrait_data = portraits_to_display[portrait_index]
 		draw_sprite_ext(portrait_data.portrait, 0, portrait_data.x_pos, portrait_data.y_pos, 
 						portrait_data.x_scale, portrait_data.y_scale, 0, c_white, 1)
+						
+		if(current_speaker != noone && current_speaker != portrait_data.entity_name) {
+			draw_sprite_ext(portrait_data.portrait, 0, portrait_data.x_pos, portrait_data.y_pos, 
+						portrait_data.x_scale, portrait_data.y_scale, 0, c_black, 0.5)
+		}
+		
 	}
 }
 

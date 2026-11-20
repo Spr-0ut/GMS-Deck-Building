@@ -13,7 +13,7 @@ __PrivCrochet_position: 219,-81
 __PrivCrochet_tags: 
 title: Node
 ---
-Here we are going to test multiple options:
+Here we are going to test multiple options
 -> This is the first option
 -> And this is the second one
 -> finally this is a third option
@@ -60,12 +60,12 @@ This is a test of many options. They don't do anything, they are just here to te
 -> Option 15
 ===
 __PrivCrochet_colorID: 0
-__PrivCrochet_position: 709,-81
+__PrivCrochet_position: 708,-82
 __PrivCrochet_tags: 
 title: Chara Dialogue Test
 ---
-Gilk: This is a test of character's talking
-Gilk: Here we can see I am talking, and my name is Gilk
+player: This is a test of character's talking
+player: Here we can see I am talking, and my name is Gilk
 npc: This is now the npc talking instead
 npc: I can also give you options in this text
 -> Yes you can
@@ -84,7 +84,7 @@ I will now try out a bunch of actions. Let's start with declaring a variable
 <<jump Action Loop>>
 ===
 __PrivCrochet_colorID: 0
-__PrivCrochet_position: 839,257
+__PrivCrochet_position: 840,261
 __PrivCrochet_tags: 
 title: Action Loop
 ---
