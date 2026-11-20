@@ -30,6 +30,8 @@
   "physicsStartAwake":true,
   "properties":[
     {"$GMObjectProperty":"v2","%Name":"chatterbox","filters":[],"listItems":[],"multiselect":false,"name":"chatterbox","rangeEnabled":false,"rangeMax":10.0,"rangeMin":0.0,"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"","varType":5,},
+    {"$GMObjectProperty":"v2","%Name":"default_left_entity","filters":[],"listItems":[],"multiselect":false,"name":"default_left_entity","rangeEnabled":false,"rangeMax":10.0,"rangeMin":0.0,"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"","varDescription":"Optional name of the entity that will be displayed on the left of the dialogue before anything is said. An empty string will show nothing","varType":2,},
+    {"$GMObjectProperty":"v2","%Name":"default_right_entity","filters":[],"listItems":[],"multiselect":false,"name":"default_right_entity","rangeEnabled":false,"rangeMax":10.0,"rangeMin":0.0,"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"","varDescription":"Optional name of the entity that will be displayed on the right of the dialogue before anything is said. An empty string will show nothing","varType":2,},
   ],
   "resourceType":"GMObject",
   "resourceVersion":"2.0",

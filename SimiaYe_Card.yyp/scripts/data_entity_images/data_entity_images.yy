@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"data_entity_images",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"data_entity_images",
+  "parent":{
+    "name":"Objects",
+    "path":"folders/Objects.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

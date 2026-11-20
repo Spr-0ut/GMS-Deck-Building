@@ -1,14 +1,21 @@
 #macro DIALOGUE_BOX_BORDER					12
+#macro DIALOGUE_PICTURE_WIDTH_FILL_PERCENT	1/2
+#macro DIALOGUE_PICTURE_HEIGHT_FILL_PERCENT	2/3
 #macro DIALOGUE_TEXT_PADDING				20
 #macro DIALOGUE_TEXT_FONT					fnt_dialogue
 #macro DIALOGUE_TEXT_LINE_SPERATION			35
 #macro DIALOGUE_CONTINUE_SYMBOL_BOB_SPEED	0.1
+#macro DIALOGUE_PORTRAIT_PADDING			60
 
+character_images = {}
+portraits_to_display = []
 current_content_to_display = []
 content_x_pos = 0
 content_y_pos = 0
 option_being_hovered = -1
 dialogue_continue_symbol_bob = 0
+get_portrait_data(default_left_entity, true)
+get_portrait_data(default_right_entity, false)
 refresh_current_content_to_display()
 
 /// @desc								Updates current_content_to_display with the latest content
@@ -38,6 +45,10 @@ function get_chatterbox_content() {
 	var dialogue_max_width = sprite_width - (DIALOGUE_BOX_BORDER + DIALOGUE_TEXT_PADDING) * image_xscale
 	var line_seperation = DIALOGUE_TEXT_LINE_SPERATION * image_yscale
 	for(var content_index = 0; content_index < num_content; content_index++) {
+		var speaker = ChatterboxGetContentSpeaker(chatterbox, content_index)
+		if(speaker != "" && !struct_exists(character_images, speaker)) {
+			get_portrait_data(speaker, speaker == PLAYER_CHARA_IMAGES_KEY)
+		}
 		var content_height = string_height_ext(chatterbox.content[content_index], line_seperation, dialogue_max_width)
 		current_content_array[content_index] = new dialogue_text_struct(content_x_pos, content_y_pos, chatterbox.content[content_index], content_height)
 		
@@ -66,6 +77,43 @@ function get_chatterbox_options() {
 	return current_options_array
 }
 
+/// @desc								Determines the data needed to display the given speaker's portrait
+///											and adds it to portraits_to_display
+/// @param {string} speaker				The name of the entity to find data for, as used in entity_image_finder
+/// @param {bool} is_left_image			Flag to determine which side of the dialogue box they are on
+function get_portrait_data(speaker, is_left_image) {
+	var speaker_images = entity_image_finder(speaker)
+	if(speaker_images != noone && sprite_exists(speaker_images.portrait)) {
+		character_images[$ speaker] = speaker_images
+		var portrait = speaker_images.portrait
+		var portrait_scale = get_dialogue_portrait_scale(portrait)
+		var x_pos = 0
+		var y_pos = y + (sprite_get_yoffset(portrait) - sprite_get_height(portrait)) * portrait_scale
+		
+		if(is_left_image) {
+			x_pos = x + sprite_get_xoffset(portrait) * portrait_scale + DIALOGUE_PORTRAIT_PADDING * image_xscale
+		}
+		else {
+			x_pos = x + sprite_width - DIALOGUE_PORTRAIT_PADDING * image_xscale +
+						(sprite_get_xoffset(portrait) - sprite_get_width(portrait)) * portrait_scale
+		}
+		array_push(portraits_to_display, { portrait, x_pos, y_pos, x_scale : portrait_scale, y_scale : portrait_scale })
+	}
+}
+
+/// @desc								Determines the scale of the given portrait to fit nicely on screen
+/// @param {Asset.GMSprite} portrait	The portrait to find the scaling for
+function get_dialogue_portrait_scale(portrait) {
+	if(sprite_exists(portrait)) {
+		var target_portrait_width = (display_get_gui_width() - DIALOGUE_PORTRAIT_PADDING * image_xscale) * DIALOGUE_PICTURE_WIDTH_FILL_PERCENT
+		var target_portrait_height = (display_get_gui_height() - sprite_height) * DIALOGUE_PICTURE_HEIGHT_FILL_PERCENT
+		var x_scaling = target_portrait_width / sprite_get_width(portrait)
+		var y_scaling = target_portrait_height / sprite_get_height(portrait)
+		return min(x_scaling, y_scaling)
+	}
+	return 1
+}
+
 /// @desc								Checks if the mouse is hovering over a dialogue option
 function check_for_option_hover() {
 	option_being_hovered = -1
@@ -88,6 +136,15 @@ function draw_dialogue_background() {
 	var screen_height = display_get_gui_height()
 	draw_rectangle(0, 0, screen_width, screen_height, false)
 	draw_set_alpha(1)
+}
+
+/// @desc								Draws all of the portraits_to_display in their given positions
+function draw_character_portraits() {
+	for(var portrait_index = 0; portrait_index < array_length(portraits_to_display); portrait_index++) {
+		var portrait_data = portraits_to_display[portrait_index]
+		draw_sprite_ext(portrait_data.portrait, 0, portrait_data.x_pos, portrait_data.y_pos, 
+						portrait_data.x_scale, portrait_data.y_scale, 0, c_white, 1)
+	}
 }
 
 /// @desc								Draws all of the current_content_to_display within the dialogue box

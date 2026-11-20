@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"data_main_images",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"data_main_images",
+  "parent":{
+    "name":"obj_main",
+    "path":"folders/Objects/Characters/obj_main.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

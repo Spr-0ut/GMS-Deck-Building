@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"data_test_npc_images",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"data_test_npc_images",
+  "parent":{
+    "name":"test_npc",
+    "path":"folders/Objects/Npc/test_npc.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

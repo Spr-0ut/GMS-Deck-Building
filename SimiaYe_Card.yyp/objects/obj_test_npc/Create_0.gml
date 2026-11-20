@@ -4,6 +4,6 @@ event_inherited();
 /// @desc						Creates an example dialogue box when the player interacts with this npc
 function trigger_npc_interaction() {
 	if(instance_exists(obj_dialogue_manager)) {
-		obj_dialogue_manager.create_dialogue_box("Test.yarn", method(self, npc_interaction_finished))	
+		obj_dialogue_manager.create_dialogue_box("Test.yarn", "npc", method(self, npc_interaction_finished))	
 	}
 }

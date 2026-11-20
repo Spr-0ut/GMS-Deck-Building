@@ -1,4 +1,5 @@
 draw_dialogue_background()
+draw_character_portraits()
 draw_self()
 draw_dialogue_text()
 draw_continue_triangle()

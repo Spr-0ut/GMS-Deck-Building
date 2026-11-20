@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"data_ivan_images",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"data_ivan_images",
+  "parent":{
+    "name":"Ivan",
+    "path":"folders/Objects/Characters/Ivan.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

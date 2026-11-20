@@ -441,9 +441,18 @@ function set_room_switch_trigger_sprite(direction_player_enters_room, leaving_ro
 ///												and the second index is the horizontal direction
 /// @returns {Array<Array<Asset.GMSprite>>}	The array of movement sprites
 function get_movement_sprites_array() {
-	return [[move_north_west_sprite,	move_north_sprite,	move_north_east_sprite],
-			[move_west_sprite,			stand_still_sprite,	move_east_sprite],
-			[move_south_west_sprite,	move_south_sprite,	move_south_east_sprite]]
+	if(struct_exists(chara_data, "chara_sprites")) {
+		with(chara_data.chara_sprites) {
+			return [[move_north_west_sprite,	move_north_sprite,	move_north_east_sprite],
+					[move_west_sprite,			stand_still_sprite,	move_east_sprite],
+					[move_south_west_sprite,	move_south_sprite,	move_south_east_sprite]]
+		}
+	}
+	else {
+		return [[sprite_index,	sprite_index,	sprite_index],
+				[sprite_index,	sprite_index,	sprite_index],
+				[sprite_index,	sprite_index,	sprite_index]]
+	}
 }
 
 /// @desc							Finds the an avaliable obj_player to follow

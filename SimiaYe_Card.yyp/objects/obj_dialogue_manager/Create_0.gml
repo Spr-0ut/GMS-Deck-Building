@@ -1,3 +1,5 @@
+#macro PLAYER_CHARA_IMAGES_KEY		"player"
+
 if(instance_number(obj_dialogue_manager) > 1) {
 	instance_destroy()	
 }
@@ -17,9 +19,11 @@ function load_dialogue_files(file_name) {
 
 /// @desc										Creates a dialogue box instance at the bottom left of the GUI
 /// @param {String} file_name					The name of the yarn file to be used for the dialogue box
+/// @param {String} default_converser_name		Optional name that will be used to find the portrait of
+///													the converser before dialogue is displayed
 /// @param {Method} dialogue_end_callback		Optional method called once the dialogue is finished
 /// @param {Array} dialogue_end_callback_args	Optional array of args for callback method
-function create_dialogue_box(file_name, dialogue_end_callback = undefined, dialogue_end_callback_args = []) {
+function create_dialogue_box(file_name, default_converser_name = "", dialogue_end_callback = undefined, dialogue_end_callback_args = []) {
 	if(instance_exists(ui_dialogue_box)) {
 		dialogue_box_instance = instance_find(ui_dialogue_box, 1)
 		return
@@ -43,7 +47,9 @@ function create_dialogue_box(file_name, dialogue_end_callback = undefined, dialo
 	var dialogue_chatterbox = ChatterboxCreate(file_name)
 	ChatterboxJump(dialogue_chatterbox, "Start")
 	dialogue_box_instance = instance_create_layer(x_pos, y_pos, dialogue_box_layer, ui_dialogue_box, {
-		chatterbox : dialogue_chatterbox
+		chatterbox : dialogue_chatterbox,
+		default_left_entity : PLAYER_CHARA_IMAGES_KEY,
+		default_right_entity : default_converser_name
 	})
 }
 
