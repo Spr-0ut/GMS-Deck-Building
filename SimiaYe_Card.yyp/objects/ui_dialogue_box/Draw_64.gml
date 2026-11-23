@@ -1,5 +1,5 @@
 draw_dialogue_background()
-draw_character_portraits()
+draw_all_character_portraits()
 draw_speaker_text()
 draw_self()
 draw_dialogue_text()

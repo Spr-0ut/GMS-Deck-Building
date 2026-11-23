@@ -11,7 +11,8 @@
 #macro DIALOGUE_PORTRAIT_PADDING			60
 
 character_images = {}
-portraits_to_display = []
+left_portraits_to_display = []
+right_portraits_to_display = []
 current_content_to_display = []
 content_x_pos = 0
 content_y_pos = 0
@@ -103,13 +104,32 @@ function get_portrait_data(speaker, is_left_image) {
 		var y_pos = y + (sprite_get_yoffset(portrait) - sprite_get_height(portrait)) * portrait_scale
 		
 		if(is_left_image) {
-			x_pos = x + sprite_get_xoffset(portrait) * portrait_scale + DIALOGUE_PORTRAIT_PADDING * image_xscale
+			x_pos = x + sprite_get_xoffset(portrait) * portrait_scale + DIALOGUE_PORTRAIT_PADDING * image_xscale +
+						array_length(left_portraits_to_display) * sprite_get_xoffset(portrait) * portrait_scale / 2
+			array_insert(left_portraits_to_display, 0,
+			{ 
+				entity_name : speaker,
+				portrait,
+				x_pos,
+				y_pos,
+				x_scale : portrait_scale,
+				y_scale : portrait_scale 
+			})
 		}
 		else {
 			x_pos = x + sprite_width - DIALOGUE_PORTRAIT_PADDING * image_xscale +
-						(sprite_get_xoffset(portrait) - sprite_get_width(portrait)) * portrait_scale
+						(sprite_get_xoffset(portrait) - sprite_get_width(portrait)) * portrait_scale -
+						array_length(right_portraits_to_display) * sprite_get_xoffset(portrait) * portrait_scale / 2
+			array_insert(right_portraits_to_display, 0, 
+			{ 
+				entity_name : speaker,
+				portrait,
+				x_pos, 
+				y_pos,
+				x_scale : portrait_scale, 
+				y_scale : portrait_scale 
+			})
 		}
-		array_push(portraits_to_display, { entity_name : speaker, portrait, x_pos, y_pos, x_scale : portrait_scale, y_scale : portrait_scale })
 	}
 }
 
@@ -150,18 +170,29 @@ function draw_dialogue_background() {
 	draw_set_alpha(1)
 }
 
-/// @desc								Draws all of the portraits_to_display in their given positions
-function draw_character_portraits() {
-	for(var portrait_index = 0; portrait_index < array_length(portraits_to_display); portrait_index++) {
-		var portrait_data = portraits_to_display[portrait_index]
-		draw_sprite_ext(portrait_data.portrait, 0, portrait_data.x_pos, portrait_data.y_pos, 
-						portrait_data.x_scale, portrait_data.y_scale, 0, c_white, 1)
-						
-		if(current_speaker != noone && current_speaker != portrait_data.entity_name) {
-			draw_sprite_ext(portrait_data.portrait, 0, portrait_data.x_pos, portrait_data.y_pos, 
-						portrait_data.x_scale, portrait_data.y_scale, 0, c_black, 0.5)
+/// @desc								Draws both the left and right portraits each frame
+function draw_all_character_portraits() {
+	draw_character_portraits(left_portraits_to_display)
+	draw_character_portraits(right_portraits_to_display)
+}
+
+/// @desc										Draws all of the portraits_to_draw in their given positions
+/// @param {Array<Struct>} portraits_to_draw	All of the portraits that will be drawn, along with their
+///													x_pos, y_pos, x_scale, and y_scale
+function draw_character_portraits(portraits_to_draw) {
+	var speaker_data = noone
+	var portrait_blend = current_speaker != noone ? c_grey : c_white
+	for(var portrait_index = 0; portrait_index < array_length(portraits_to_draw); portrait_index++) {
+		var portrait_data = portraits_to_draw[portrait_index]
+		if(current_speaker != portrait_data.entity_name) {
+			draw_sprite_ext(portrait_data.portrait, 0, portrait_data.x_pos, portrait_data.y_pos, portrait_data.x_scale, portrait_data.y_scale, 0, portrait_blend, 1)
 		}
-		
+		else {
+			speaker_data = portrait_data
+		}
+	}
+	if(speaker_data != noone) {
+		draw_sprite_ext(speaker_data.portrait, 0, speaker_data.x_pos, speaker_data.y_pos, speaker_data.x_scale, speaker_data.y_scale, 0, c_white, 1)
 	}
 }
 
