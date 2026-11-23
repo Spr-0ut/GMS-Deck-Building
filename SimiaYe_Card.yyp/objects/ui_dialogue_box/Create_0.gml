@@ -1,4 +1,7 @@
 #macro DIALOGUE_BOX_BORDER					12
+#macro DIALOGUE_SPEAKER_BOX_BORDER			12
+#macro DIALOGUE_SPEAKER_TEXT_PADDING		20
+#macro DIALOGUE_SPEAKER_BOX_X_PADDING		50
 #macro DIALOGUE_PICTURE_WIDTH_FILL_PERCENT	1/2
 #macro DIALOGUE_PICTURE_HEIGHT_FILL_PERCENT	2/3
 #macro DIALOGUE_TEXT_PADDING				20
@@ -56,8 +59,10 @@ function get_chatterbox_content() {
 		else {
 			current_speaker = noone	
 		}
+
 		var content_height = string_height_ext(chatterbox.content[content_index], line_seperation, dialogue_max_width)
-		current_content_array[content_index] = new dialogue_text_struct(content_x_pos, content_y_pos, chatterbox.content[content_index], content_height)
+		var dialogue_to_display = ChatterboxGetContentSpeech(chatterbox, content_index)
+		current_content_array[content_index] = new dialogue_text_struct(content_x_pos, content_y_pos, dialogue_to_display, content_height)
 		
 		content_y_pos += content_height + line_seperation
 	}
@@ -157,6 +162,33 @@ function draw_character_portraits() {
 						portrait_data.x_scale, portrait_data.y_scale, 0, c_black, 0.5)
 		}
 		
+	}
+}
+
+/// @desc								Draws a label for the current_speaker at the top left of the
+///											dialogue box
+function draw_speaker_text() {
+	if(is_string(current_speaker)) {
+		var speaker_name = current_speaker
+		if(current_speaker == PLAYER_CHARA_IMAGES_KEY && variable_global_exists("player_chara")) {
+			speaker_name = global.player_chara.chara_data.chara_name
+		}
+		draw_set_colour(c_white)
+		draw_set_font(DIALOGUE_TEXT_FONT)
+		draw_set_halign(fa_middle)
+		draw_set_valign(fa_center)
+	
+		var label_x_scale = (string_width(speaker_name) + 2 * (DIALOGUE_SPEAKER_TEXT_PADDING + DIALOGUE_SPEAKER_BOX_BORDER)) /
+							sprite_get_width(spr_speaker_label)
+		var label_y_scale = (string_height(speaker_name) + 2 * DIALOGUE_SPEAKER_TEXT_PADDING + DIALOGUE_SPEAKER_BOX_BORDER) /
+							sprite_get_height(spr_speaker_label)
+		var label_x_pos = x + DIALOGUE_SPEAKER_BOX_X_PADDING * image_xscale
+		var label_y_pos = y - sprite_get_height(spr_speaker_label) * label_y_scale + DIALOGUE_BOX_BORDER * image_yscale
+		var label_width = sprite_get_width(spr_speaker_label) * label_x_scale
+		var label_height = sprite_get_height(spr_speaker_label) * label_y_scale
+		
+		draw_sprite_ext(spr_speaker_label, 0, label_x_pos, label_y_pos, label_x_scale, label_y_scale, 0, c_white, 1)
+		draw_text(label_x_pos + label_width / 2, label_y_pos + label_height / 2, speaker_name)
 	}
 }
 

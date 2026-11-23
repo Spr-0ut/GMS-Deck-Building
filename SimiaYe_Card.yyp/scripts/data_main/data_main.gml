@@ -1,6 +1,7 @@
 function data_main(_chara_id = create_chara_id()) : data_chara(_chara_id) constructor {
 	chara_id = _chara_id
 	object_index = obj_main
+	chara_name = "Main"
 	chara_sprites = new data_main_images()
 	class = chara_class.mech
 	player_max_health = 500

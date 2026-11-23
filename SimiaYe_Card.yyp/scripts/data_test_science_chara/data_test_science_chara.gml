@@ -1,6 +1,7 @@
 function data_test_science_class(_chara_id = create_chara_id()) : data_chara(_chara_id) constructor {
 	chara_id = _chara_id
 	object_index = obj_test_science_chara
+	chara_name = "Test Science Class"
 	chara_sprites = new data_test_science_chara_images()
 	class = chara_class.science
 	player_max_health = 50

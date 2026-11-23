@@ -255,6 +255,7 @@
     {"name":"spr_shrunk_science_chara_card","order":3,"path":"sprites/spr_shrunk_science_chara_card/spr_shrunk_science_chara_card.yy",},
     {"name":"spr_shrunk_tank_chara_card","order":4,"path":"sprites/spr_shrunk_tank_chara_card/spr_shrunk_tank_chara_card.yy",},
     {"name":"spr_slider_thumb","order":1,"path":"sprites/spr_slider_thumb/spr_slider_thumb.yy",},
+    {"name":"spr_speaker_label","order":2,"path":"sprites/spr_speaker_label/spr_speaker_label.yy",},
     {"name":"spr_summon_enemies_symbol","order":3,"path":"sprites/spr_summon_enemies_symbol/spr_summon_enemies_symbol.yy",},
     {"name":"spr_summon_sickness_symbol","order":4,"path":"sprites/spr_summon_sickness_symbol/spr_summon_sickness_symbol.yy",},
     {"name":"spr_tank_chara_card_filter","order":4,"path":"sprites/spr_tank_chara_card_filter/spr_tank_chara_card_filter.yy",},
