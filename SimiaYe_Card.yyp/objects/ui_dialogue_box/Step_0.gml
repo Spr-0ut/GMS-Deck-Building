@@ -1,4 +1,9 @@
 dialogue_continue_symbol_bob += DIALOGUE_CONTINUE_SYMBOL_BOB_SPEED
+
+if(num_glyphs_displayed < total_content_glyphs) {
+	num_glyphs_displayed += DIALOGUE_TYPEWRITER_EFFECT_SPEED
+}
+
 if(mouse_check_button_released(mb_left)) {
 	if(ChatterboxIsWaiting(chatterbox)) {
 		ChatterboxContinue(chatterbox)

@@ -7,6 +7,7 @@
 #macro DIALOGUE_TEXT_PADDING				20
 #macro DIALOGUE_TEXT_FONT					fnt_dialogue
 #macro DIALOGUE_TEXT_LINE_SPERATION			35
+#macro DIALOGUE_TYPEWRITER_EFFECT_SPEED		2
 #macro DIALOGUE_CONTINUE_SYMBOL_BOB_SPEED	0.1
 #macro DIALOGUE_PORTRAIT_PADDING			60
 
@@ -17,6 +18,8 @@ current_content_to_display = []
 content_x_pos = 0
 content_y_pos = 0
 current_speaker = noone
+num_glyphs_displayed = 1
+total_content_glyphs = 1
 option_being_hovered = -1
 dialogue_continue_symbol_bob = 0
 get_portrait_data(default_left_entity, true)
@@ -31,6 +34,8 @@ function refresh_current_content_to_display() {
 	else {
 		content_x_pos = x + (DIALOGUE_BOX_BORDER + DIALOGUE_TEXT_PADDING) * image_xscale
 		content_y_pos = y + (DIALOGUE_BOX_BORDER + DIALOGUE_TEXT_PADDING) * image_yscale
+		num_glyphs_displayed = 1
+		total_content_glyphs = 1
 		draw_set_font(DIALOGUE_TEXT_FONT)
 		draw_set_halign(fa_left)
 		draw_set_valign(fa_top)
@@ -65,6 +70,7 @@ function get_chatterbox_content() {
 		var dialogue_to_display = ChatterboxGetContentSpeech(chatterbox, content_index)
 		current_content_array[content_index] = new dialogue_text_struct(content_x_pos, content_y_pos, dialogue_to_display, content_height)
 		
+		total_content_glyphs += string_length(dialogue_to_display)
 		content_y_pos += content_height + line_seperation
 	}
 	
@@ -84,7 +90,8 @@ function get_chatterbox_options() {
 		var dialogue = string(option_index + 1) + ") " + ChatterboxGetOption(chatterbox, option_index)
 		var content_height = string_height_ext(dialogue, line_seperation, dialogue_max_width)
 		current_options_array[option_index] = new dialogue_text_struct(content_x_pos, content_y_pos, dialogue, content_height)
-			
+		
+		total_content_glyphs += string_length(dialogue)
 		content_y_pos += content_height + line_seperation
 	}
 	return current_options_array
@@ -232,9 +239,13 @@ function draw_dialogue_text() {
 	
 	var line_seperation = DIALOGUE_TEXT_LINE_SPERATION * image_yscale
 	var max_dialogue_width = sprite_width - 2 * (DIALOGUE_BOX_BORDER + DIALOGUE_TEXT_PADDING) * image_xscale
-	for(var text_index = 0; text_index < array_length(current_content_to_display); text_index++) {
-		var cur_content = current_content_to_display[text_index]
-		draw_text_ext(cur_content.x_pos, cur_content.y_pos, cur_content.text_to_display, line_seperation, max_dialogue_width)
+	var content_chara_displayed = 0
+	for(var text_index = 0; text_index < array_length(current_content_to_display) && 
+		content_chara_displayed < num_glyphs_displayed; text_index++) {
+			var cur_content = current_content_to_display[text_index]
+			var dialogue_text = string_copy(cur_content.text_to_display, 1, num_glyphs_displayed - content_chara_displayed)
+			draw_text_ext(cur_content.x_pos, cur_content.y_pos, dialogue_text, line_seperation, max_dialogue_width)
+			content_chara_displayed += string_length(dialogue_text)
 	}
 }
 
