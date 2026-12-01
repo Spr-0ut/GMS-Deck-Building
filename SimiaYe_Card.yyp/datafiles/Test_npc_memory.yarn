@@ -19,4 +19,7 @@ npc: You have already talked to me! Do you want to reset my dialogue?
     <<clear_visited_nodes()>>
 -> No
     npc: Then get out of here!
+-> Stop talking to me.
+    npc: Fine! I didn't like you anyways
+    <<dialogue_tree_completed()>>
 ===

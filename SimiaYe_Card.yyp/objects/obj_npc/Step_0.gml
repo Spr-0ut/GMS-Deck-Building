@@ -1,4 +1,4 @@
-if(check_for_dist_to_player) {
+if(npc_has_interaction && check_for_dist_to_player) {
 	if(variable_global_exists("player_chara") && global.player_chara != noone) {
 		if (!global.object_being_clicked && !npc_pressed && show_interact_icon && InputCheck(INPUT_VERB.INTERACT)) {
 				npc_pressed = true

@@ -4,13 +4,14 @@ if(!variable_global_exists("object_being_clicked")) {
 	global.object_being_clicked = false
 }
 
+npc_has_interaction = false
 npc_pressed = false
 check_for_dist_to_player = false
 show_interact_icon = false
 
 /// @desc							Starts this NPC checking the player's position if they interact
 function activate_player_tracking() {
-	check_for_dist_to_player = true
+	check_for_dist_to_player = npc_has_interaction
 }
 
 /// @desc							Handels what happens when the player interacts with this NPC
@@ -23,6 +24,17 @@ function trigger_npc_interaction() {
 ///										this npc that the player interation is finished
 function npc_interaction_finished() {
 	npc_pressed = false	
+}
+
+/// @desc							Call back function to be used in trigger_npc_interaction, alerting
+///										this npc that the current dialogue tree is finished
+function npc_dialogue_tree_completed() {
+	npc_has_interaction = false
+	check_for_dist_to_player = false
+	npc_pressed = false
+	show_interact_icon = false
+	image_index = 0
+	image_speed = 0
 }
 
 /// @desc							Draws the icon for the player's interact button as well as a
