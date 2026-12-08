@@ -570,6 +570,7 @@
     {"id":{"name":"data_test_tank_chara_images","path":"scripts/data_test_tank_chara_images/data_test_tank_chara_images.yy",},},
     {"id":{"name":"data_test_tank_chara","path":"scripts/data_test_tank_chara/data_test_tank_chara.yy",},},
     {"id":{"name":"debuff_handler","path":"scripts/debuff_handler/debuff_handler.yy",},},
+    {"id":{"name":"dialogue_portraits_struct","path":"scripts/dialogue_portraits_struct/dialogue_portraits_struct.yy",},},
     {"id":{"name":"dialogue_text_struct","path":"scripts/dialogue_text_struct/dialogue_text_struct.yy",},},
     {"id":{"name":"entity_image_finder","path":"scripts/entity_image_finder/entity_image_finder.yy",},},
     {"id":{"name":"enum_card_attack_target","path":"scripts/enum_card_attack_target/enum_card_attack_target.yy",},},

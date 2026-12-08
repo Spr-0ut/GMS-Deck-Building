@@ -219,6 +219,7 @@
     {"name":"data_test_potion_chara_images","order":2,"path":"scripts/data_test_potion_chara_images/data_test_potion_chara_images.yy",},
     {"name":"data_test_science_chara_images","order":2,"path":"scripts/data_test_science_chara_images/data_test_science_chara_images.yy",},
     {"name":"data_test_tank_chara_images","order":2,"path":"scripts/data_test_tank_chara_images/data_test_tank_chara_images.yy",},
+    {"name":"dialogue_portraits_struct","order":3,"path":"scripts/dialogue_portraits_struct/dialogue_portraits_struct.yy",},
     {"name":"dialogue_text_struct","order":2,"path":"scripts/dialogue_text_struct/dialogue_text_struct.yy",},
     {"name":"entity_image_finder","order":16,"path":"scripts/entity_image_finder/entity_image_finder.yy",},
     {"name":"enum_enemy_attack_target","order":3,"path":"scripts/enum_enemy_attack_target/enum_enemy_attack_target.yy",},

@@ -12,8 +12,6 @@
 #macro DIALOGUE_PORTRAIT_PADDING			60
 
 character_images = {}
-left_portraits_to_display = []
-right_portraits_to_display = []
 current_content_to_display = []
 content_x_pos = 0
 content_y_pos = 0
@@ -22,9 +20,25 @@ num_glyphs_displayed = 1
 total_content_glyphs = 1
 option_being_hovered = -1
 dialogue_continue_symbol_bob = 0
-get_portrait_data(default_left_entity, true)
-get_portrait_data(default_right_entity, false)
+dialogue_portrait_data = create_dialogue_portrait_data()
 refresh_current_content_to_display()
+
+/// @desc											Creates a dialogue_portraits_struct with the
+///														default_entities added if they exist
+/// @returns {Struct.dialogue_portraits_struct}		The struct that manages all the portrait data
+function create_dialogue_portrait_data() {
+	var min_portrait_x = x + DIALOGUE_PORTRAIT_PADDING * image_xscale
+	var max_portrait_x = x + sprite_width - DIALOGUE_PORTRAIT_PADDING * image_xscale 
+	var portrait_data_struct = new dialogue_portraits_struct(min_portrait_x, max_portrait_x, y)
+	
+	if(is_string(default_left_entity) && default_left_entity != "") {
+		portrait_data_struct.add_portrait_data(default_left_entity, true)
+	}
+	if(is_string(default_right_entity) && default_right_entity != "") {
+		portrait_data_struct.add_portrait_data(default_right_entity, false)
+	}
+	return portrait_data_struct
+}
 
 /// @desc								Updates current_content_to_display with the latest content
 function refresh_current_content_to_display() {
@@ -58,13 +72,12 @@ function get_chatterbox_content() {
 		var speaker = ChatterboxGetContentSpeaker(chatterbox, content_index)
 		if(speaker != "") {
 			current_speaker = speaker
-			if(!struct_exists(character_images, speaker)) {
-				get_portrait_data(speaker, speaker == PLAYER_CHARA_IMAGES_KEY)
-			}
+			dialogue_portrait_data.add_or_set_position(speaker, speaker == PLAYER_CHARA_IMAGES_KEY)
 		}
 		else {
 			current_speaker = noone	
 		}
+		dialogue_portrait_data.set_current_speaker(current_speaker)
 
 		var content_height = string_height_ext(chatterbox.content[content_index], line_seperation, dialogue_max_width)
 		var dialogue_to_display = ChatterboxGetContentSpeech(chatterbox, content_index)
@@ -97,62 +110,6 @@ function get_chatterbox_options() {
 	return current_options_array
 }
 
-/// @desc								Determines the data needed to display the given speaker's portrait
-///											and adds it to portraits_to_display
-/// @param {string} speaker				The name of the entity to find data for, as used in entity_image_finder
-/// @param {bool} is_left_image			Flag to determine which side of the dialogue box they are on
-function get_portrait_data(speaker, is_left_image) {
-	var speaker_images = entity_image_finder(speaker)
-	if(speaker_images != noone && sprite_exists(speaker_images.portrait)) {
-		character_images[$ speaker] = speaker_images
-		var portrait = speaker_images.portrait
-		var portrait_scale = get_dialogue_portrait_scale(portrait)
-		var x_pos = 0
-		var y_pos = y + (sprite_get_yoffset(portrait) - sprite_get_height(portrait)) * portrait_scale
-		
-		if(is_left_image) {
-			x_pos = x + sprite_get_xoffset(portrait) * portrait_scale + DIALOGUE_PORTRAIT_PADDING * image_xscale +
-						array_length(left_portraits_to_display) * sprite_get_xoffset(portrait) * portrait_scale / 2
-			array_insert(left_portraits_to_display, 0,
-			{ 
-				entity_name : speaker,
-				portrait,
-				x_pos,
-				y_pos,
-				x_scale : portrait_scale,
-				y_scale : portrait_scale 
-			})
-		}
-		else {
-			x_pos = x + sprite_width - DIALOGUE_PORTRAIT_PADDING * image_xscale +
-						(sprite_get_xoffset(portrait) - sprite_get_width(portrait)) * portrait_scale -
-						array_length(right_portraits_to_display) * sprite_get_xoffset(portrait) * portrait_scale / 2
-			array_insert(right_portraits_to_display, 0, 
-			{ 
-				entity_name : speaker,
-				portrait,
-				x_pos, 
-				y_pos,
-				x_scale : portrait_scale, 
-				y_scale : portrait_scale 
-			})
-		}
-	}
-}
-
-/// @desc								Determines the scale of the given portrait to fit nicely on screen
-/// @param {Asset.GMSprite} portrait	The portrait to find the scaling for
-function get_dialogue_portrait_scale(portrait) {
-	if(sprite_exists(portrait)) {
-		var target_portrait_width = (display_get_gui_width() - DIALOGUE_PORTRAIT_PADDING * image_xscale) * DIALOGUE_PICTURE_WIDTH_FILL_PERCENT
-		var target_portrait_height = (display_get_gui_height() - sprite_height) * DIALOGUE_PICTURE_HEIGHT_FILL_PERCENT
-		var x_scaling = target_portrait_width / sprite_get_width(portrait)
-		var y_scaling = target_portrait_height / sprite_get_height(portrait)
-		return min(x_scaling, y_scaling)
-	}
-	return 1
-}
-
 /// @desc								Checks if the mouse is hovering over a dialogue option
 function check_for_option_hover() {
 	option_being_hovered = -1
@@ -177,31 +134,7 @@ function draw_dialogue_background() {
 	draw_set_alpha(1)
 }
 
-/// @desc								Draws both the left and right portraits each frame
-function draw_all_character_portraits() {
-	draw_character_portraits(left_portraits_to_display)
-	draw_character_portraits(right_portraits_to_display)
-}
 
-/// @desc										Draws all of the portraits_to_draw in their given positions
-/// @param {Array<Struct>} portraits_to_draw	All of the portraits that will be drawn, along with their
-///													x_pos, y_pos, x_scale, and y_scale
-function draw_character_portraits(portraits_to_draw) {
-	var speaker_data = noone
-	var portrait_blend = current_speaker != noone ? c_grey : c_white
-	for(var portrait_index = 0; portrait_index < array_length(portraits_to_draw); portrait_index++) {
-		var portrait_data = portraits_to_draw[portrait_index]
-		if(current_speaker != portrait_data.entity_name) {
-			draw_sprite_ext(portrait_data.portrait, 0, portrait_data.x_pos, portrait_data.y_pos, portrait_data.x_scale, portrait_data.y_scale, 0, portrait_blend, 1)
-		}
-		else {
-			speaker_data = portrait_data
-		}
-	}
-	if(speaker_data != noone) {
-		draw_sprite_ext(speaker_data.portrait, 0, speaker_data.x_pos, speaker_data.y_pos, speaker_data.x_scale, speaker_data.y_scale, 0, c_white, 1)
-	}
-}
 
 /// @desc								Draws a label for the current_speaker at the top left of the
 ///											dialogue box
