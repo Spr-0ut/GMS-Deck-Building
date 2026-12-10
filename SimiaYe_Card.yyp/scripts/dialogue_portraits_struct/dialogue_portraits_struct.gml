@@ -17,6 +17,7 @@ function dialogue_portraits_struct(_min_x_pos, _max_x_pos, _max_y_pos) construct
 	/// @param {string} entity_name			The name of the entity who's portrait position is being set
 	/// @param {bool} is_left_image			Flag to determine which side of the dialogue box they are drawn
 	function add_or_set_position(entity_name, is_left_image) {
+		entity_name = string_lower(entity_name)
 		if(struct_exists(dialogue_portrait_data, entity_name)) {
 			var num_left_portrait = 0
 			for(var left_index = 0; left_index < array_length(left_portraits_data); left_index++) {
@@ -25,7 +26,7 @@ function dialogue_portraits_struct(_min_x_pos, _max_x_pos, _max_y_pos) construct
 				}
 			}
 			var num_right_portrait = 0
-			for(var right_index = 0; right_index < array_length(left_portraits_data); right_index++) {
+			for(var right_index = 0; right_index < array_length(right_portraits_data); right_index++) {
 				if(right_portraits_data[right_index].entity_name == entity_name) {
 					num_right_portrait++
 				}
@@ -64,9 +65,9 @@ function dialogue_portraits_struct(_min_x_pos, _max_x_pos, _max_y_pos) construct
 				var portrait_scale = get_dialogue_portrait_scale(speaker_images.portrait)
 				var portrait_y_pos = max_y_pos - (sprite_get_height(speaker_images.portrait) - 
 										sprite_get_yoffset(speaker_images.portrait)) * portrait_scale
-				dialogue_portrait_data[$ entity_name] = new portrait_data(entity_name, speaker_images.portrait, 0,
-																			portrait_y_pos, portrait_scale,
-																			portrait_scale)
+				dialogue_portrait_data[$ entity_name] = new portrait_data(entity_name, speaker_images,
+																			speaker_images.portrait, 0, portrait_y_pos,
+																			portrait_scale, portrait_scale)
 				if(is_left_image) {
 					array_insert(left_portraits_data, array_length(left_portraits_data), dialogue_portrait_data[$ entity_name])
 				}
@@ -92,7 +93,7 @@ function dialogue_portraits_struct(_min_x_pos, _max_x_pos, _max_y_pos) construct
 		}
 		for(var right_index = 0; right_index < array_length(right_portraits_data); right_index++) {
 			if(right_portraits_data[right_index].entity_name == entity_name) {
-				array_delete(left_portraits_data, right_index, 1)	
+				array_delete(right_portraits_data, right_index, 1)	
 				right_index--
 			}
 		}
@@ -101,6 +102,29 @@ function dialogue_portraits_struct(_min_x_pos, _max_x_pos, _max_y_pos) construct
 		
 		if(adjust_portraits) {
 			set_portrait_pos()
+		}
+	}
+	
+	/// @desc								Determines and performs the given action on the
+	///											given entity 
+	/// @param {string} entity_name 		The entity that does the action
+	/// @param {string} action 				The metadata string that will cause the entity to act
+	function handle_metadata_action(entity_name, action) {
+		action = string_lower(action)
+		switch (action) {
+			case "left" :
+				add_or_set_position(entity_name, true)
+				break
+			case "right" :
+				add_or_set_position(entity_name, false)
+				break
+			case "neutral" :
+				set_portrait_emotion(entity_name, "portrait")
+				break
+			case "mad" :
+			case "happy" :
+				set_portrait_emotion(entity_name, $"portrait_{action}")
+				break
 		}
 	}
 	
@@ -119,6 +143,33 @@ function dialogue_portraits_struct(_min_x_pos, _max_x_pos, _max_y_pos) construct
 			var portrait_right_side = sprite_get_width(portrait) - sprite_get_xoffset(portrait)
 			right_portraits_data[right_index].x_pos = max_x_pos - right_portraits_data[right_index].x_scale *
 														(portrait_index_pos + portrait_right_side)
+		}
+	}
+	
+	/// @desc										Finds the given entity's images and sets the portrait
+	///													to the given variable if it exists
+	/// @param {string} entity_name 				The entity who's portrait is being changed
+	/// @param {string} portrait_variable_name 		The variable name containing the new portrait
+	function set_portrait_emotion(entity_name, portrait_variable_name) {
+		if(struct_exists(dialogue_portrait_data, entity_name)) {
+			var entity_images = dialogue_portrait_data[$ entity_name].images
+			if(!is_instanceof(entity_images, data_entity_images)) {
+				entity_images = entity_image_finder(entity_name)
+				dialogue_portrait_data[$ entity_name].images = entity_images
+			}
+		
+			if(entity_images != noone && struct_exists(entity_images, portrait_variable_name)) {
+				set_portrait_sprite(entity_name, entity_images[$ portrait_variable_name])
+			}
+		}
+	}
+	
+	/// @desc										Sets the portrait to be drawn for the given entity
+	/// @param {string} entity_name 				The entity who's portrait is being changed
+	/// @param {Asset.GMSprite} portrait_sprite 	The sprite to be drawn for the given entity
+	function set_portrait_sprite(entity_name, portrait_sprite) {
+		if(sprite_exists(portrait_sprite) && struct_exists(dialogue_portrait_data, entity_name)) {
+			dialogue_portrait_data[$ entity_name].portrait = portrait_sprite
 		}
 	}
 	
@@ -170,6 +221,7 @@ function dialogue_portraits_struct(_min_x_pos, _max_x_pos, _max_y_pos) construct
 
 /// @desc								Struct used to hold all the data needed to display the portrait
 /// @param {String} _entity_name		The name unique name used to identify the character
+/// @param {Struct} _data_images		The data_entity_images with all of the given entity's sprites
 /// @param {Asset.GMSprite} _portrait	The portrait of the character to be displayed
 /// @param {Real} _x_pos				The horizontal position of the portrait
 /// @param {Real} _y_pos				The vertical position of the portrait
@@ -177,8 +229,9 @@ function dialogue_portraits_struct(_min_x_pos, _max_x_pos, _max_y_pos) construct
 ///											as y_scale, but is not guaranteed
 /// @param {Real} _y_scale				The vertical scaling of the portrait. Often will be the same
 ///											as x_scale, but is not guaranteed
-function portrait_data(_entity_name, _portrait, _x_pos, _y_pos, _x_scale, _y_scale) constructor {
+function portrait_data(_entity_name, _data_images, _portrait, _x_pos, _y_pos, _x_scale, _y_scale) constructor {
 	entity_name = _entity_name
+	images = _data_images
 	portrait = _portrait
 	x_pos = _x_pos
 	y_pos = _y_pos

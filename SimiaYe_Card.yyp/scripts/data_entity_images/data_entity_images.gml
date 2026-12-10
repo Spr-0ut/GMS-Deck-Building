@@ -1,7 +1,13 @@
 /// @desc								The parent struct for all entity images structs. This outlines the
 ///											images that an entity can have, but does not enforce any
 function data_entity_images() constructor {
+	#region Portraits
+	
 	portrait =					undefined
+	portrait_mad =				undefined
+	portrait_happy =			undefined
+	
+	#endregion
 	
 	#region Movement
 	

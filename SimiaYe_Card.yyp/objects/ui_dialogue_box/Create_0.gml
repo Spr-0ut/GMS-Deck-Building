@@ -69,15 +69,8 @@ function get_chatterbox_content() {
 	var dialogue_max_width = sprite_width - (DIALOGUE_BOX_BORDER + DIALOGUE_TEXT_PADDING) * image_xscale
 	var line_seperation = DIALOGUE_TEXT_LINE_SPERATION * image_yscale
 	for(var content_index = 0; content_index < num_content; content_index++) {
-		var speaker = ChatterboxGetContentSpeaker(chatterbox, content_index)
-		if(speaker != "") {
-			current_speaker = speaker
-			dialogue_portrait_data.add_or_set_position(speaker, speaker == PLAYER_CHARA_IMAGES_KEY)
-		}
-		else {
-			current_speaker = noone	
-		}
-		dialogue_portrait_data.set_current_speaker(current_speaker)
+		get_content_metadata(chatterbox, content_index)
+		get_content_speaker(chatterbox, content_index)
 
 		var content_height = string_height_ext(chatterbox.content[content_index], line_seperation, dialogue_max_width)
 		var dialogue_to_display = ChatterboxGetContentSpeech(chatterbox, content_index)
@@ -88,6 +81,34 @@ function get_chatterbox_content() {
 	}
 	
 	return current_content_array
+}
+
+/// @desc											Finds the current content's metadata entity and action
+/// @param {chatterbox} chatterbox 					The currently active chatterbox
+/// @param {Real} content_index 					The index for of the content to check the metadata for
+function get_content_metadata(chatterbox, content_index) {
+	var metadata_array = ChatterboxGetContentMetadata(chatterbox, content_index)
+	for(var data_index = 0; data_index < array_length(metadata_array); data_index++) {
+		var entity_action = string_split(metadata_array[data_index], "-", true)
+		if(array_length(entity_action) == 2) {
+			dialogue_portrait_data.handle_metadata_action(entity_action[0], entity_action[1])
+		}
+	}
+}
+
+/// @desc											Finds and sets the current content's speaker
+/// @param {chatterbox} chatterbox 					The currently active chatterbox
+/// @param {Real} content_index 					The index for of the content to check who is speaking
+function get_content_speaker(chatterbox, content_index) {
+	var speaker = ChatterboxGetContentSpeaker(chatterbox, content_index)
+	if(speaker != "") {
+		current_speaker = speaker
+		dialogue_portrait_data.add_or_set_position(speaker, speaker == PLAYER_CHARA_IMAGES_KEY)
+	}
+	else {
+		current_speaker = noone	
+	}
+	dialogue_portrait_data.set_current_speaker(current_speaker)
 }
 
 /// @desc											Finds the position and options for the current
