@@ -793,6 +793,7 @@
     {"id":{"name":"InputY","path":"scripts/InputY/InputY.yy",},},
     {"id":{"name":"IsChatterbox","path":"scripts/IsChatterbox/IsChatterbox.yy",},},
     {"id":{"name":"obj_chara_card_drawn_elements","path":"scripts/obj_chara_card_drawn_elements/obj_chara_card_drawn_elements.yy",},},
+    {"id":{"name":"pause_all_entities","path":"scripts/pause_all_entities/pause_all_entities.yy",},},
     {"id":{"name":"player_deck","path":"scripts/player_deck/player_deck.yy",},},
     {"id":{"name":"player_discard_deck","path":"scripts/player_discard_deck/player_discard_deck.yy",},},
     {"id":{"name":"player_exhaust_deck","path":"scripts/player_exhaust_deck/player_exhaust_deck.yy",},},

@@ -8,6 +8,8 @@ npc_has_interaction = false
 npc_pressed = false
 check_for_dist_to_player = false
 show_interact_icon = false
+npc_sprite_speed = image_speed
+npc_interaction_allowed = true
 
 /// @desc							Starts this NPC checking the player's position if they interact
 function activate_player_tracking() {
@@ -35,6 +37,19 @@ function npc_dialogue_tree_completed() {
 	show_interact_icon = false
 	image_index = 0
 	image_speed = 0
+}
+
+/// @desc							Freezes this npc's animations and disallows interactions
+function pause_npc_movement() {
+	npc_interaction_allowed = false
+	npc_sprite_speed = image_speed
+	image_speed = 0
+}
+
+/// @desc							Resumes this npc's animations after being frozen
+function resume_npc_movement() {
+	npc_interaction_allowed = true
+	image_speed = npc_sprite_speed
 }
 
 /// @desc							Draws the icon for the player's interact button as well as a

@@ -1,8 +1,8 @@
-if(npc_has_interaction && check_for_dist_to_player) {
+if(npc_interaction_allowed && npc_has_interaction && check_for_dist_to_player) {
 	if(variable_global_exists("player_chara") && global.player_chara != noone) {
 		if (!global.object_being_clicked && !npc_pressed && show_interact_icon && InputCheck(INPUT_VERB.INTERACT)) {
-				npc_pressed = true
-				trigger_npc_interaction()
+			npc_pressed = true
+			trigger_npc_interaction()
 		}
 	
 		var player_dist = distance_to_object(global.player_chara)

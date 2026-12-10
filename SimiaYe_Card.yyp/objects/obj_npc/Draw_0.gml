@@ -1,8 +1,10 @@
-if(check_for_dist_to_player) {
-	image_speed = 1	
-}
-else if(image_index < 1) {
-	image_speed = 0
+if(npc_interaction_allowed) {
+	if(check_for_dist_to_player) {
+		image_speed = 1	
+	}
+	else if(image_index < 1) {
+		image_speed = 0
+	}
 }
 
 var _zwrite = gpu_get_zwriteenable()

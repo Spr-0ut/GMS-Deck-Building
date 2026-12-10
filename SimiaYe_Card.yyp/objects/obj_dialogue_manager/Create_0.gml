@@ -72,6 +72,8 @@ function create_dialogue_box(file_name, default_converser_name = "",
 		default_left_entity : PLAYER_CHARA_IMAGES_KEY,
 		default_right_entity : default_converser_name
 	})
+	
+	pause_all_entities()
 }
 
 /// @desc										Creates and sets up the given chatterbox with added
@@ -107,6 +109,7 @@ function set_dialogue_starting_node(node_name, chatterbox = CHATTERBOX_CURRENT) 
 /// @desc						Handles the dialogue ending and calls the on_dialogue_end call back
 function dialogue_ended() {
 	find_and_delete_related_layers(dialogue_box_instance.layer)
+	resume_all_entities()
 	
 	if(on_dialogue_end != undefined && is_method(on_dialogue_end)) {
 		method_call(on_dialogue_end, on_dialogue_end_args)	

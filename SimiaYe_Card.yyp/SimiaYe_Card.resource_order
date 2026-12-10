@@ -228,6 +228,7 @@
     {"name":"get_chara_id","order":3,"path":"scripts/get_chara_id/get_chara_id.yy",},
     {"name":"IsChatterbox","order":6,"path":"scripts/IsChatterbox/IsChatterbox.yy",},
     {"name":"obj_chara_card_drawn_elements","order":6,"path":"scripts/obj_chara_card_drawn_elements/obj_chara_card_drawn_elements.yy",},
+    {"name":"pause_all_entities","order":3,"path":"scripts/pause_all_entities/pause_all_entities.yy",},
     {"name":"sound_effect_struct","order":2,"path":"scripts/sound_effect_struct/sound_effect_struct.yy",},
     {"name":"shd_camera_zoom","order":14,"path":"shaders/shd_camera_zoom/shd_camera_zoom.yy",},
     {"name":"etest","order":1,"path":"sprites/etest/etest.yy",},

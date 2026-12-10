@@ -266,12 +266,7 @@ function determine_enemy_chase_action(target_to_chase) {
 ///												and the player, animating the fight starting
 /// @param {Real} size_of_zoom_focus		The radius that will not be blured by the camera zoom effect
 function engage_player_in_fight(size_of_zoom_focus) {
-	with (obj_enemy) {
-		pause_enemy_movement()
-	}
-	with (obj_player) {
-		pause_chara_movement()
-	}
+	pause_all_entities()
 	if(instance_exists(obj_camera_controller)) {
 		obj_camera_controller.start_camera_zoom(ENGAGE_FIGHT_PERCENT_CAMERA_ZOOM, ENGAGE_FIGHT_PERCENT_CAMERA_ZOOM,
 												size_of_zoom_focus, method(self, swap_to_arena))
