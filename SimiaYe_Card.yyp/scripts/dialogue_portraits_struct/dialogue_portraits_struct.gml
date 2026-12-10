@@ -206,7 +206,7 @@ function dialogue_portraits_struct(_min_x_pos, _max_x_pos, _max_y_pos) construct
 		var portrait_blend = current_speaker != noone ? c_grey : c_white
 		for(var portrait_index = array_length(portraits_to_draw) - 1; portrait_index >= 0; portrait_index--) {
 			var entity_data = portraits_to_draw[portrait_index]
-			if(current_speaker != entity_data.entity_name) {
+			if(string_lower(current_speaker) != string_lower(entity_data.entity_name)) {
 				draw_sprite_ext(entity_data.portrait, 0, entity_data.x_pos, entity_data.y_pos, entity_data.x_scale, entity_data.y_scale, 0, portrait_blend, 1)
 			}
 			else {
