@@ -1,3 +1,5 @@
+#macro PORTRAIT_ENTER_SPEED			0.2
+
 /// @desc								The struct holding all the information needed to display all
 ///											the dialogue portraits
 /// @param {Real} _min_x_pos			The farthest left position a portrait can be drawn
@@ -16,7 +18,9 @@ function dialogue_portraits_struct(_min_x_pos, _max_x_pos, _max_y_pos) construct
 	///											the correct side. If not, sets it to the correct array
 	/// @param {string} entity_name			The name of the entity who's portrait position is being set
 	/// @param {bool} is_left_image			Flag to determine which side of the dialogue box they are drawn
-	function add_or_set_position(entity_name, is_left_image) {
+	/// @param {bool} animate_entrance		Flag determining if the portrait for the given entity should
+	///											slide in or appear instantly
+	function add_or_set_position(entity_name, is_left_image, animate_entrance) {
 		entity_name = string_lower(entity_name)
 		if(struct_exists(dialogue_portrait_data, entity_name)) {
 			var num_left_portrait = 0
@@ -37,7 +41,7 @@ function dialogue_portraits_struct(_min_x_pos, _max_x_pos, _max_y_pos) construct
 					remove_portrait_data(entity_name, false)
 				}
 				if(num_left_portrait < 1) {
-					add_portrait_data(entity_name, is_left_image)
+					add_portrait_data(entity_name, is_left_image, animate_entrance)
 				}
 			}
 			else {
@@ -45,12 +49,12 @@ function dialogue_portraits_struct(_min_x_pos, _max_x_pos, _max_y_pos) construct
 					remove_portrait_data(entity_name, false)
 				}
 				if(num_right_portrait < 1) {
-					add_portrait_data(entity_name, is_left_image)
+					add_portrait_data(entity_name, is_left_image, animate_entrance)
 				}
 			}
 		}
 		else {
-			add_portrait_data(entity_name, is_left_image)
+			add_portrait_data(entity_name, is_left_image, animate_entrance)
 		}
 	}
 	
@@ -58,7 +62,9 @@ function dialogue_portraits_struct(_min_x_pos, _max_x_pos, _max_y_pos) construct
 	///											dialogue_portrait_data and the left or right array
 	/// @param {string} entity_name			The name of the entity being added
 	/// @param {bool} is_left_image			Flag to determine which side of the dialogue box they are drawn
-	function add_portrait_data(entity_name, is_left_image) {
+	/// @param {bool} animate_entrance		Flag determining if the portrait for the given entity should
+	///											slide in or appear instantly
+	function add_portrait_data(entity_name, is_left_image, animate_entrance) {
 		if(is_string(entity_name) && entity_name != "") {
 			var speaker_images = entity_image_finder(entity_name)
 			if(speaker_images != noone && sprite_exists(speaker_images.portrait)) {
@@ -67,7 +73,7 @@ function dialogue_portraits_struct(_min_x_pos, _max_x_pos, _max_y_pos) construct
 										sprite_get_yoffset(speaker_images.portrait)) * portrait_scale
 				dialogue_portrait_data[$ entity_name] = new portrait_data(entity_name, speaker_images,
 																			speaker_images.portrait, 0, portrait_y_pos,
-																			portrait_scale, portrait_scale)
+																			portrait_scale, portrait_scale, animate_entrance)
 				if(is_left_image) {
 					array_insert(left_portraits_data, array_length(left_portraits_data), dialogue_portrait_data[$ entity_name])
 				}
@@ -113,10 +119,10 @@ function dialogue_portraits_struct(_min_x_pos, _max_x_pos, _max_y_pos) construct
 		action = string_lower(action)
 		switch (action) {
 			case "left" :
-				add_or_set_position(entity_name, true)
+				add_or_set_position(entity_name, true, true)
 				break
 			case "right" :
-				add_or_set_position(entity_name, false)
+				add_or_set_position(entity_name, false, true)
 				break
 			case "neutral" :
 				set_portrait_emotion(entity_name, "portrait")
@@ -132,17 +138,55 @@ function dialogue_portraits_struct(_min_x_pos, _max_x_pos, _max_y_pos) construct
 	///											in left_portraits_data or right_portraits_data
 	function set_portrait_pos() {
 		for(var left_index = 0; left_index < array_length(left_portraits_data); left_index++) {
-			var portrait = left_portraits_data[left_index].portrait
-			var portrait_index_pos = left_index * sprite_get_width(portrait) / 2
-			left_portraits_data[left_index].x_pos = min_x_pos + left_portraits_data[left_index].x_scale * 
-														(portrait_index_pos + sprite_get_xoffset(portrait))
+			var portrait_info = left_portraits_data[left_index]
+			var portrait_index_pos = left_index * sprite_get_width(portrait_info.portrait) / 2
+			portrait_info.target_x_pos = min_x_pos + (portrait_index_pos + sprite_get_xoffset(portrait_info.portrait)) *
+											portrait_info.x_scale
+											
+			if(!portrait_info.animate_movement) {
+				portrait_info.x_pos = portrait_info.target_x_pos	
+			}
+			else {
+				var portrait_right_side = sprite_get_width(portrait_info.portrait) - sprite_get_xoffset(portrait_info.portrait)
+				portrait_info.x_pos = portrait_info.target_x_pos - portrait_right_side * portrait_info.x_scale
+			}
 		}
 		for(var right_index = 0; right_index < array_length(right_portraits_data); right_index++) {
-			var portrait = right_portraits_data[right_index].portrait
-			var portrait_index_pos = right_index * sprite_get_width(portrait) / 2
-			var portrait_right_side = sprite_get_width(portrait) - sprite_get_xoffset(portrait)
-			right_portraits_data[right_index].x_pos = max_x_pos - right_portraits_data[right_index].x_scale *
-														(portrait_index_pos + portrait_right_side)
+			var portrait_info = right_portraits_data[right_index]
+			var portrait_index_pos = right_index * sprite_get_width(portrait_info.portrait) / 2
+			var portrait_right_side = sprite_get_width(portrait_info.portrait) - sprite_get_xoffset(portrait_info.portrait)
+			portrait_info.target_x_pos = max_x_pos - (portrait_index_pos + portrait_right_side) * portrait_info.x_scale
+			
+			if(!portrait_info.animate_movement) {
+				portrait_info.x_pos = portrait_info.target_x_pos
+			}
+			else {
+				portrait_info.x_pos = max_x_pos + sprite_get_xoffset(portrait_info.portrait) * portrait_info.x_scale
+			}
+		}
+	}
+	
+	/// @desc								Loops throught the portrait arrays, animating them moving
+	///											to their target positions
+	function animate_portrait_movements() {
+		for(var left_index = 0; left_index < array_length(left_portraits_data); left_index++) {
+			move_portrait(left_portraits_data[left_index])
+		}
+		for(var right_index = 0; right_index < array_length(right_portraits_data); right_index++) {
+			move_portrait(right_portraits_data[right_index])
+		}
+	}
+	
+	/// @desc											Checks if the given portrait's entrance is animated
+	///														and moves them towards their target position
+	/// @param {Struct.portrait_data} portrait_info		The portrait_data of the portrait to be moved
+	function move_portrait(portrait_info) {
+		if(portrait_info.animate_movement) {
+			portrait_info.x_pos = lerp(portrait_info.x_pos, portrait_info.target_x_pos, PORTRAIT_ENTER_SPEED)
+			if(abs(portrait_info.x_pos - portrait_info.target_x_pos) < 1) {
+				portrait_info.x_pos = portrait_info.target_x_pos
+				portrait_info.animate_movement = false
+			}
 		}
 	}
 	
@@ -229,12 +273,16 @@ function dialogue_portraits_struct(_min_x_pos, _max_x_pos, _max_y_pos) construct
 ///											as y_scale, but is not guaranteed
 /// @param {Real} _y_scale				The vertical scaling of the portrait. Often will be the same
 ///											as x_scale, but is not guaranteed
-function portrait_data(_entity_name, _data_images, _portrait, _x_pos, _y_pos, _x_scale, _y_scale) constructor {
+/// @param {bool} _animate_movement		The flag determining if the portrait is sliding into frame or not
+function portrait_data(_entity_name, _data_images, _portrait, _x_pos, _y_pos, _x_scale, _y_scale, _animate_movement) constructor {
 	entity_name = _entity_name
 	images = _data_images
 	portrait = _portrait
 	x_pos = _x_pos
 	y_pos = _y_pos
+	target_x_pos = _x_pos
+	target_y_pos = _y_pos
 	x_scale = _x_scale
 	y_scale = _y_scale
+	animate_movement = _animate_movement
 }

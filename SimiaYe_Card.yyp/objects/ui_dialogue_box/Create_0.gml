@@ -32,10 +32,10 @@ function create_dialogue_portrait_data() {
 	var portrait_data_struct = new dialogue_portraits_struct(min_portrait_x, max_portrait_x, y)
 	
 	if(is_string(default_left_entity) && default_left_entity != "") {
-		portrait_data_struct.add_portrait_data(default_left_entity, true)
+		portrait_data_struct.add_portrait_data(default_left_entity, true, false)
 	}
 	if(is_string(default_right_entity) && default_right_entity != "") {
-		portrait_data_struct.add_portrait_data(default_right_entity, false)
+		portrait_data_struct.add_portrait_data(default_right_entity, false, false)
 	}
 	return portrait_data_struct
 }
@@ -103,7 +103,7 @@ function get_content_speaker(chatterbox, content_index) {
 	var speaker = ChatterboxGetContentSpeaker(chatterbox, content_index)
 	if(speaker != "") {
 		current_speaker = speaker
-		dialogue_portrait_data.add_or_set_position(speaker, speaker == PLAYER_CHARA_IMAGES_KEY)
+		dialogue_portrait_data.add_or_set_position(speaker, speaker == PLAYER_CHARA_IMAGES_KEY, true)
 	}
 	else {
 		current_speaker = noone	
