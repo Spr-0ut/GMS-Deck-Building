@@ -1,8 +1,5 @@
-if(npc_interaction_allowed) {
-	if(check_for_dist_to_player) {
-		image_speed = 1	
-	}
-	else if(image_index < 1) {
+if(!npc_interaction_allowed || !check_for_dist_to_player) {
+	if(image_index < 1) {
 		image_speed = 0
 	}
 }

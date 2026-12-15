@@ -31,6 +31,42 @@ function load_chatterbox_functions() {
 	ChatterboxAddFunction("dialogue_tree_completed", method(self, dialogue_tree_completed), false)
 }
 
+/// @desc							Activates all npcs within range of the player and enables the closest
+///										interactable one to accept player interaction
+/// @param {Real} player_x			The horizontal position of the player character's center
+/// @param {Real} player_y			The vertical position of the player charcater's center
+function check_npc_activation(player_x, player_y) {
+	var npcs_to_wake = ds_list_create()
+	var num_npcs_to_wake = collision_rectangle_list(player_x - NPC_WAKE_UP_DIST * image_xscale, 
+													player_y - NPC_WAKE_UP_DIST * image_yscale,
+													player_x + NPC_WAKE_UP_DIST * image_xscale, 
+													player_y + NPC_WAKE_UP_DIST * image_yscale,
+													obj_npc, false, true, npcs_to_wake, false)
+	var closest_npc = noone
+	var closest_npc_dist = infinity
+	for(var npc_index = 0; npc_index < num_npcs_to_wake; npc_index++) {
+		var cur_npc = npcs_to_wake[| npc_index]
+		if(cur_npc.npc_has_interaction) {
+			cur_npc.activate_player_tracking()
+			
+			var npc_center_x = cur_npc.x - cur_npc.sprite_xoffset + cur_npc.sprite_width / 2
+			var npc_center_y = cur_npc.y - cur_npc.sprite_yoffset + cur_npc.sprite_height / 2
+			var dist_to_player = sqr(npc_center_x - player_x) + 
+								 sqr(npc_center_y - player_y)
+			if(dist_to_player < closest_npc_dist) {
+				closest_npc = cur_npc
+				closest_npc_dist = dist_to_player
+			}
+		}
+	}
+	
+	if(closest_npc != noone && closest_npc_dist < sqr(NPC_INTERACT_ICON_RADIUS * closest_npc.image_xscale)) {
+		closest_npc.show_interact_icon = true
+	}
+	
+	ds_list_destroy(npcs_to_wake)
+}
+
 /// @desc										Creates a dialogue box instance at the bottom left of the GUI
 /// @param {String} file_name					The name of the yarn file to be used for the dialogue box
 /// @param {String} default_converser_name		Optional name that will be used to find the portrait of

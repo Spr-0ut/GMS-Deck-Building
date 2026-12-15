@@ -771,16 +771,15 @@ function check_for_near_enemy() {
 	ds_list_destroy(enemies_to_wake)
 }
 
-/// @desc							Activates all NPCs within NPC_WAKE_UP_DIST of the player
+/// @desc							Alerts obj_dialogue_manager of the player's new position
 function check_for_near_npc() {
-	var npcs_to_wake = ds_list_create()
-	var num_npcs_to_wake = collision_rectangle_list(x - NPC_WAKE_UP_DIST * image_xscale, 
-													y - NPC_WAKE_UP_DIST * image_yscale,
-													x + NPC_WAKE_UP_DIST * image_xscale, 
-													y + NPC_WAKE_UP_DIST * image_yscale,
-													obj_npc, false, true, npcs_to_wake, false)
-	for(var npc_index = 0; npc_index < num_npcs_to_wake; npc_index++) {
-		npcs_to_wake[| npc_index].activate_player_tracking()
+	if(instance_exists(obj_dialogue_manager)) {
+		var chara_center_x = x - sprite_xoffset + sprite_width / 2
+		var chara_center_y = y - sprite_yoffset + sprite_height / 2
+		obj_dialogue_manager.check_npc_activation(chara_center_x, chara_center_y)
 	}
-	ds_list_destroy(npcs_to_wake)
+	else {
+		var dialogue_manager_layer = layer_create(0, "Dialogue_manager")
+		instance_create_layer(0, 0, dialogue_manager_layer, obj_dialogue_manager)
+	}
 }

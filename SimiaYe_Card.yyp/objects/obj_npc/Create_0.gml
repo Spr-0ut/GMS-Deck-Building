@@ -11,15 +11,16 @@ show_interact_icon = false
 npc_sprite_speed = image_speed
 npc_interaction_allowed = true
 
+/// @desc							Handels what happens when the player interacts with this NPC
+trigger_npc_interaction = function() {
+	// NOTE: This should be implemented in the child objects
+	show_debug_message("This NPC was interacted with, but no action was implemented")	
+}
+
 /// @desc							Starts this NPC checking the player's position if they interact
 function activate_player_tracking() {
 	check_for_dist_to_player = npc_has_interaction
-}
-
-/// @desc							Handels what happens when the player interacts with this NPC
-function trigger_npc_interaction() {
-	// NOTE: This should be implemented in the child objects
-	show_debug_message("This NPC was interacted with, but no action was implemented")	
+	show_interact_icon = false
 }
 
 /// @desc							Call back function to be used in trigger_npc_interaction, alerting
@@ -50,6 +51,20 @@ function pause_npc_movement() {
 function resume_npc_movement() {
 	npc_interaction_allowed = true
 	image_speed = npc_sprite_speed
+}
+
+/// @desc							Checks if the player can and is interacting with the npc every step
+/// @param {Real} player_dist_sqr	The squared distance from the player center to the npc center
+function check_for_interact_icon(player_dist_sqr) {
+	if(show_interact_icon) {
+		if(player_dist_sqr > sqr(NPC_INTERACT_ICON_RADIUS * image_xscale)) {
+			show_interact_icon = false
+		}
+		else if (!global.object_being_clicked && !npc_pressed && InputCheck(INPUT_VERB.INTERACT)) {
+			npc_pressed = true
+			trigger_npc_interaction()
+		}			
+	}
 }
 
 /// @desc							Draws the icon for the player's interact button as well as a
