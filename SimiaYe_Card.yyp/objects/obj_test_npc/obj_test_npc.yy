@@ -9,7 +9,7 @@
   "overriddenProperties":[],
   "parent":{
     "name":"test_npc",
-    "path":"folders/Objects/Npc/test_npc.yy",
+    "path":"folders/Objects/Npc/test_npcs/test_npc.yy",
   },
   "parentObjectId":{
     "name":"obj_npc",

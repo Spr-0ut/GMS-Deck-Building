@@ -1,0 +1,26 @@
+#__PrivCrochet_version:1
+__PrivCrochet_colorID: 0
+__PrivCrochet_position: 1130,458
+__PrivCrochet_tags: 
+title: Start
+---
+<<constant $MAXNUMBER to 5>>
+I will now try out a bunch of actions. Let's start with declaring a variable
+<<declare $currentNumber to 0>>
+<<set $currentNumber to 0>>
+<<jump Action Loop>>
+===
+__PrivCrochet_colorID: 0
+__PrivCrochet_position: 1447,352
+__PrivCrochet_tags: 
+title: Action Loop
+---
+Your current number is {$currentNumber} do you want to add to it
+    -> You added too much to the number, you must continue<<if $currentNumber > $MAXNUMBER>>
+    -> Add 1 to the number<<if $currentNumber <= $MAXNUMBER>>
+        <<set $currentNumber to $currentNumber + 1>>
+        <<jump Action Loop>>
+    -> Finished adding to the number<<if $currentNumber > 0>>
+Congrats you ended with {$currentNumber}
+There are a number of other useful actions and functions, but they all seem pretty internal. So feel free to check out the chatterbox docs, but I don't think it's very useful to try them here
+===

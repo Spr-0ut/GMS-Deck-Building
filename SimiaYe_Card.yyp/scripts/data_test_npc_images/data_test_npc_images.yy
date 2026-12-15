@@ -5,8 +5,8 @@
   "isDnD":false,
   "name":"data_test_npc_images",
   "parent":{
-    "name":"test_npc",
-    "path":"folders/Objects/Npc/test_npc.yy",
+    "name":"test_npcs",
+    "path":"folders/Objects/Npc/test_npcs.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",
