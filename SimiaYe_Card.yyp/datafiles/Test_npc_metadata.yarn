@@ -1,0 +1,47 @@
+#__PrivCrochet_version:1
+__PrivCrochet_colorID: 0
+__PrivCrochet_position: 149,593
+__PrivCrochet_tags: 
+title: Start
+---
+npc: Hello, I test the meta data for chatterbox!
+npc: Please select what meta data you want to test
+-> Emotions
+    <<jump portrait_emotion_test>>
+-> Position
+    <<jump portrait_side_test>>
+===
+__PrivCrochet_colorID: 0
+__PrivCrochet_position: 34,878
+__PrivCrochet_tags: 
+title: portrait_side_test
+---
+We will now test the portraits moving to different sides
+-> Player Left 
+    The player is now on the left side#Player-Left
+-> Player Right 
+    The player is now on the right side#Player-Right
+-> NPC Left 
+    The NPC is now on the left side#NPC-Left
+-> NPC Right 
+    The NPC is now on the right side#NPC-Right
+<<jump portrait_side_test>>
+===
+__PrivCrochet_colorID: 0
+__PrivCrochet_position: 367,885
+__PrivCrochet_tags: 
+title: portrait_emotion_test
+---
+Select an emotion for the NPC to display
+-> Neutral
+    npc: I am now very neutral to your choice #npc-neutral
+    <<jump portrait_emotion_test>>
+-> Angry
+    npc: I am so mad you chose that #npc-mad
+    <<jump portrait_emotion_test>>
+-> Happy
+    npc: I am really glad you chose to make me happy #npc-happy
+    <<jump portrait_emotion_test>>
+-> Exit
+    npc: Goodbye!
+===

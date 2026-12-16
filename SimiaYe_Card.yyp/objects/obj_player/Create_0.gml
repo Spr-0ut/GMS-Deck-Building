@@ -1,11 +1,12 @@
-#macro WALK_SPEED 7.8
-#macro STARTING_ACCELERATION_VALUE 0.3
-#macro ACCELERATION_SPEED 0.1
-#macro MAX_SPRITE_SCALE_FRAME_INDEX 14
-#macro MIN_DIST_FOR_ALLIES_TO_MOVE 3
-#macro MAX_DIST_TO_ENTER_BUILDING 50
-#macro TIME_BETWEEN_EFFECT_TEXT 12
-#macro MAX_CHARA_SHIELD 5
+#macro WALK_SPEED						7.8
+#macro STARTING_ACCELERATION_VALUE		0.3
+#macro ACCELERATION_SPEED				0.1
+#macro MAX_SPRITE_SCALE_FRAME_INDEX		14
+#macro MIN_DIST_FOR_ALLIES_TO_MOVE		3
+#macro MAX_DIST_TO_ENTER_BUILDING		50
+#macro NPC_WAKE_UP_DIST					300
+#macro TIME_BETWEEN_EFFECT_TEXT			12
+#macro MAX_CHARA_SHIELD					5
 
 move_north_west_sprite =	noone
 move_north_sprite =			noone
@@ -440,9 +441,18 @@ function set_room_switch_trigger_sprite(direction_player_enters_room, leaving_ro
 ///												and the second index is the horizontal direction
 /// @returns {Array<Array<Asset.GMSprite>>}	The array of movement sprites
 function get_movement_sprites_array() {
-	return [[move_north_west_sprite,	move_north_sprite,	move_north_east_sprite],
-			[move_west_sprite,			stand_still_sprite,	move_east_sprite],
-			[move_south_west_sprite,	move_south_sprite,	move_south_east_sprite]]
+	if(struct_exists(chara_data, "chara_sprites")) {
+		with(chara_data.chara_sprites) {
+			return [[move_north_west_sprite,	move_north_sprite,	move_north_east_sprite],
+					[move_west_sprite,			stand_still_sprite,	move_east_sprite],
+					[move_south_west_sprite,	move_south_sprite,	move_south_east_sprite]]
+		}
+	}
+	else {
+		return [[sprite_index,	sprite_index,	sprite_index],
+				[sprite_index,	sprite_index,	sprite_index],
+				[sprite_index,	sprite_index,	sprite_index]]
+	}
 }
 
 /// @desc							Finds the an avaliable obj_player to follow
@@ -757,5 +767,19 @@ function check_for_near_enemy() {
 														obj_enemy, false, true, enemies_to_wake, false)
 	for(var enemy_index = 0; enemy_index < num_enemies_to_wake; enemy_index++) {
 		enemies_to_wake[| enemy_index].activate_player_tracking()
+	}
+	ds_list_destroy(enemies_to_wake)
+}
+
+/// @desc							Alerts obj_dialogue_manager of the player's new position
+function check_for_near_npc() {
+	if(instance_exists(obj_dialogue_manager)) {
+		var chara_center_x = x - sprite_xoffset + sprite_width / 2
+		var chara_center_y = y - sprite_yoffset + sprite_height / 2
+		obj_dialogue_manager.check_npc_activation(chara_center_x, chara_center_y)
+	}
+	else {
+		var dialogue_manager_layer = layer_create(0, "Dialogue_manager")
+		instance_create_layer(0, 0, dialogue_manager_layer, obj_dialogue_manager)
 	}
 }

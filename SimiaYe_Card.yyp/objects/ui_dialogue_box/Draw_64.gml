@@ -1,0 +1,7 @@
+draw_dialogue_background()
+dialogue_portrait_data.draw_all_character_portraits()
+draw_speaker_text()
+draw_self()
+draw_dialogue_text()
+draw_continue_triangle()
+draw_hover_outline()

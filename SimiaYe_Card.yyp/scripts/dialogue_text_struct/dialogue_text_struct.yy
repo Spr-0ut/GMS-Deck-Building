@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"dialogue_text_struct",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"dialogue_text_struct",
+  "parent":{
+    "name":"Dialogue_Box",
+    "path":"folders/Objects/UI/Dialogue_Box.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

@@ -20,6 +20,7 @@ else if (chara_can_move) {
 			}
 			
 			check_for_building_entrance()
+			check_for_near_npc()
 			check_for_near_enemy()
 		}
 	}

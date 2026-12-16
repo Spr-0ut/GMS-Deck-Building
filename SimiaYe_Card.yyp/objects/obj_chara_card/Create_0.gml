@@ -14,7 +14,7 @@ target_chara_card_y_pos = y
 flexpanels.set_chara_card_pos(x, y)
 flexpanels.setup_chara_card_drawn_data( sprite_index,
 										chara_card_data.num_potion_slots,
-										chara_card_data.chara_portrait,
+										chara_card_data.chara_sprites.portrait,
 										chara_card_data.player_max_health,
 										chara_card_data.player_max_health,
 										chara_card_data.chara_attack,

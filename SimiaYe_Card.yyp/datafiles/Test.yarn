@@ -1,0 +1,44 @@
+#__PrivCrochet_version:1
+__PrivCrochet_colorID: 0
+__PrivCrochet_position: -99,-78
+__PrivCrochet_tags: 
+title: Start
+---
+Here we are testing multiple lines in a Node
+We are now going to jump to node "Node"
+<<jump Node>>
+===
+__PrivCrochet_colorID: 0
+__PrivCrochet_position: 219,-81
+__PrivCrochet_tags: 
+title: Node
+---
+This test is jumping to new nodes from an option
+-> This is the first option
+    <<jump option 1>>
+-> And this is the second one
+    <<jump option 2>>
+-> finally this is a third option
+    <<jump option 3>>
+===
+__PrivCrochet_colorID: 0
+__PrivCrochet_position: 610,-63
+__PrivCrochet_tags: 
+title: option 1
+---
+You selected the first option!
+===
+__PrivCrochet_colorID: 0
+__PrivCrochet_position: 588,187
+__PrivCrochet_tags: 
+title: option 2
+---
+You selected the second option!
+===
+__PrivCrochet_colorID: 0
+__PrivCrochet_position: 301,264
+__PrivCrochet_tags: 
+title: option 3
+---
+You selected the third option
+===

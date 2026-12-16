@@ -1,0 +1,16 @@
+#__PrivCrochet_version:1
+__PrivCrochet_colorID: 0
+__PrivCrochet_position: 1080,328
+__PrivCrochet_tags: 
+title: Start
+---
+player: This is a test of character's talking
+player: Here we can see I am talking, and my name is Gilk
+Ivan: Hello! I'm here to test multiple npcs in the conversation
+npc: This is now the npc talking instead
+npc: I can also give you options in this text
+-> Yes you can
+-> No you can't
+    npc: Yes I can... you just had to select one, didn't you notice
+The dialogue test is now over, please proceed to close this text box
+===

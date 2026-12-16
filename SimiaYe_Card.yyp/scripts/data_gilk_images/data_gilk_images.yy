@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"data_gilk_images",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"data_gilk_images",
+  "parent":{
+    "name":"Gilk",
+    "path":"folders/Objects/Characters/Gilk.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

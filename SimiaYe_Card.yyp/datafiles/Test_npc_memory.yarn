@@ -1,0 +1,25 @@
+#__PrivCrochet_version:1
+__PrivCrochet_colorID: 0
+__PrivCrochet_position: -164,-151
+__PrivCrochet_tags: 
+title: Start
+---
+npc: Hello! I am testing this npc remembering you talked to them!
+npc: When you talk to me again you will not see these messages.
+<<set_starting_node("looping_node")>>
+===
+__PrivCrochet_colorID: 0
+__PrivCrochet_position: 186,-150
+__PrivCrochet_tags: 
+title: looping_node
+---
+npc: You have already talked to me! Do you want to reset my dialogue?
+-> Yes
+    npc: Ok, next time you talk to me I will say my original prompt.
+    <<clear_visited_nodes()>>
+-> No
+    npc: Then get out of here!
+-> Stop talking to me.
+    npc: Fine! I didn't like you anyways
+    <<dialogue_tree_completed()>>
+===
